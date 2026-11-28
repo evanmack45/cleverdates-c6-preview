@@ -8,6 +8,14 @@ const HOME = 'https://closer.cleverdates.com/';
 const b = await chromium.launch({ channel: 'chrome' });
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
+const isAllowedForeign = (u) => {
+  try {
+    const h = new URL(u).hostname;
+    return h === 'static.cloudflareinsights.com' || h === 'cloudflareinsights.com';
+  } catch {
+    return false;
+  }
+};
 const origin = new URL(url).origin, home = new URL(url).origin + '/';
 const foldProse = () => { let w = 0; const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
   while ((t = walk.nextNode())) { const el = t.parentElement; if (!el || el.closest('button,a,label,input,select,svg,summary,[hidden],script,style,template') || !el.closest('h1,h2,h3,h4,h5,h6,p,figcaption') || !el.checkVisibility()) continue;
@@ -28,7 +36,7 @@ for (const w of [390, 1280]) {
   const ctx = await b.newContext({ viewport: { width: w, height: mobile ? 844 : 800 }, isMobile: mobile, hasTouch: mobile, permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true });
   const p = await ctx.newPage(); const errs = [], foreign = [];
   p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-  p.on('request', (r) => { const u = r.url(); if (!u.startsWith(origin) && !/^(data|blob):/.test(u)) foreign.push(u); });
+  p.on('request', (r) => { const u = r.url(); if (!u.startsWith(origin) && !/^(data|blob):/.test(u) && !isAllowedForeign(u)) foreign.push(u); });
   await p.goto(url, { waitUntil: 'networkidle' });
   const head = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]')?.content, canon: document.querySelector('link[rel=canonical]')?.href }));
   ok(!head.robots && head.canon === HOME, `indexable (no robots meta), canonical is the home ${head.canon} ${tag}`);

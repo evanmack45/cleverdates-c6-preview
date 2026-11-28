@@ -96,7 +96,7 @@ const html = `<!doctype html>
  <h2 id="how-h">How the answers are checked</h2>
  <p>Every date comes from the Wikipedia article linked next to it, read on ${esc(data.meta.checked)}. Old dates carry a range (the Great Pyramid is dated "between 2700 and 2500 BC"). A round is used only if its answer stays the same at both ends of every range. The closest call in the set is ${Math.min(...data.trios.map((t) => t.margin))} years.</p>
  <p>"You, reading this" is the current year. There is no year zero, so 1 BC to AD 1 counts as one year.</p>
- <p>Nothing you tap leaves your browser. No cookies, no tracking, no accounts.</p>
+ <p>There are no cookies or accounts. Cloudflare Web Analytics counts page views and never receives which moment you pick.</p>
  <p class="credit">Illustrations made with an AI image model (Nano Banana Pro). No real people are shown.</p>
  </div>
 </section>
@@ -104,6 +104,7 @@ const html = `<!doctype html>
 <footer class="foot"><p><a href="${AFTERNIC}" rel="noopener">This domain is for sale.</a></p></footer>
 <script type="application/json" id="data">${JSON.stringify({ events: data.events, trios: data.trios.map(({ e, answer, hook }) => ({ e, answer, hook })) }).replace(/</g, '\\u003c')}</script>
 <script src="app.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d9d0871f35d248bd81f9ed4dafb3bd3d"}'></script>
 </body>
 </html>
 `;

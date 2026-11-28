@@ -6,12 +6,20 @@ const data = JSON.parse(readFileSync(new URL('../trios.json', import.meta.url)))
 const b = await chromium.launch({ channel: 'chrome' });
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
+const isAllowedForeign = (u) => {
+  try {
+    const h = new URL(u).hostname;
+    return h === 'static.cloudflareinsights.com' || h === 'cloudflareinsights.com';
+  } catch {
+    return false;
+  }
+};
 async function page(w, opts = {}) {
   const mobile = w < 600;
   const ctx = await b.newContext({ viewport: { width: w, height: mobile ? 844 : 800 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1, ...opts });
   const p = await ctx.newPage();
   p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && p.errs.push(m.text()));
-  p.reqs = []; p.on('request', (r) => { if (!r.url().startsWith(new URL(base).origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) p.reqs.push(r.url()); });
+  p.reqs = []; p.on('request', (r) => { const u = r.url(); if (!u.startsWith(new URL(base).origin) && !u.startsWith('data:') && !u.startsWith('blob:') && !isAllowedForeign(u)) p.reqs.push(u); });
   return p;
 }
 const shown = (p) => p.$$eval('.ev', (bs) => bs.map((x) => x.dataset.id));
