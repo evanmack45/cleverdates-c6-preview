@@ -1,3 +1,8 @@
+# BEACON C6 (Sat 11/28 12:45 PM CT, Gizmo): Cloudflare Web Analytics beacon added
+
+Evan, relayed by Dash (11/28 12:27 PM CT): "Yes, add the analytics beacon". Order from Dash 12:38 PM CT; Compass diff /workspace/compass/beacon-diff-c6.md approved by Dash. Covers only this Cloudflare Web Analytics beacon (no cookies, no storage); it overrides the no-trackers rule for this one change. Not added to Y1, D1, B1, ATL, B3, the submit form or solsticedomains.com (those wait on tokens from Dash).
+LIVE 2026-11-28 ~1:01 PM CT, commit 8532203. Live gates: passtest PASS, golive --gate PASS, vqa PASS, g1280 PASS, slopcheck exit 0. Shots /workspace/gizmo/shots/beacons/c6/. beacon-check: 1/1 PASS (7/7 PASS across all URLs).
+
 # DONE 2026-11-25 1:10 PM CT (Gizmo): share card footer now prints the web address.
 
 The PNG used to end on "Closer in time, a game from Clever Dates." with no URL. It now prints the canonical page (same localhost fallback as the other sites) plus the round's `#t=` on the line below. Commit 89a2ce7, pushed, noindex kept, no DNS or go-live.
@@ -109,3 +114,6 @@ Commit df1dbb7 (pushed, live on closer.cleverdates.com). Deleted the leftover pr
 ## 2026-11-27 12:35 PM CT: Shears CUT fixed on /scan-preview/ (4df9dfa)
 - #picks is the one-element hero at 390: 366x336 = 0.374 (was 350x244 = 0.259). Tiles + Pick two in both folds.
 - e2e-scan 39/0 live (failed 1 of 39 before the fix), home e2e ALL PASS, golive c6 PASS, vqa 390/1440/1280 PASS, slopcheck 38/38. Home untouched.
+
+## 2026-11-27 ~6:35 PM CT: promoted the scan preview to the live home (Gizmo, Dash order)
+Commit 86de002 (pushed, live on closer.cleverdates.com). `/` is the scan page (pictogram tiles, `#picks` hero 0.374 at 390), `/scan-preview/` is a noindex redirect that keeps query and hash, `#t=` links unchanged, sitemap lastmod 2026-11-27. Live: e2e-scan 41/0, golive-verify c6 --gate PASS (LH 100x4), vqa 390+1280, slopcheck. Details: /workspace/gizmo/c2-scan.md.
